@@ -192,7 +192,7 @@ export type OfficeItem = { name: string; country?: string; address?: string; pho
 const fallbackOffices: OfficeItem[] = [
   {
     name: "Lagos HQ",
-    address: "OLIJE INDUSTRIES LIMITED\nIncorporated in the Federal Republic of Nigeria",
+    address: "Road 4, Close 3\nWestend Estate, Lekki County\nLagos State, Nigeria",
     country: "Nigeria",
     phone: "+2348032894304",
   },
