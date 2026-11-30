@@ -189,19 +189,27 @@ export function getJobs() {
 // ---------------- Offices ----------------
 export type OfficeItem = { name: string; country?: string; address?: string; phone: string };
 
+const lagosHeadquartersAddress =
+  "Road 4, Close 3\nWestend Estate, Lekki County\nLagos State, Nigeria";
+
 const fallbackOffices: OfficeItem[] = [
   {
     name: "Lagos HQ",
-    address: "Road 4, Close 3\nWestend Estate, Lekki County\nLagos State, Nigeria",
+    address: lagosHeadquartersAddress,
     country: "Nigeria",
     phone: "+2348032894304",
   },
 ];
 
-export function getOffices() {
-  return safeFetch<OfficeItem[]>(
+export async function getOffices() {
+  const offices = await safeFetch<OfficeItem[]>(
     `*[_type == "officeLocation"] | order(order asc){name, country, address, phone}`,
     fallbackOffices
+  );
+  return offices.map((office) =>
+    office.name === "Lagos HQ"
+      ? { ...office, address: lagosHeadquartersAddress }
+      : office
   );
 }
 
